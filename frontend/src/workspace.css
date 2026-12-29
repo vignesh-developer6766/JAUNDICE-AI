@@ -1,0 +1,24 @@
+.workspace-sidebar{width:252px;background:#103635;padding:26px 16px;min-height:100vh;color:#e9f6f0}
+.workspace-sidebar .brand{display:flex;align-items:center;gap:11px;margin:0 4px 40px;text-decoration:none;color:inherit}
+.brand-icon{flex-shrink:0;background:#c6edda}.brand small{font-size:12px}.workspace-sidebar nav{display:grid;gap:27px}
+.nav-group{display:grid;gap:5px}.workspace-sidebar .nav-label{margin:0 12px 7px;text-transform:uppercase;font-size:10px;letter-spacing:.15em;color:#a1c6b8}
+.nav-group a{display:flex;align-items:center;gap:11px;padding:11px 12px;color:#cfe3da;border-radius:9px;text-decoration:none;font-size:14px;font-weight:550}
+.nav-group a:hover,.nav-group a.active{background:#245653;color:#fff}.nav-group a.active{box-shadow:inset 3px 0 #81d8ad}
+.nav-group a:focus-visible,.brand:focus-visible{outline:3px solid #8bdcbb;outline-offset:2px}
+.workspace-sidebar .aside-note{border-top:1px solid #315653;margin: auto 6px 0;padding:18px 6px 0}
+header .breadcrumb{display:flex;align-items:center;gap:10px}header .breadcrumb b{font-weight:400;color:#91a7a0}header .breadcrumb strong{color:#244b40;font-weight:650}
+.content{max-width:1340px;padding:36px 38px}.content h1{font-weight:720;line-height:1.15;margin:8px 0 8px}.content h2{font-weight:670;line-height:1.3}.content h3{font-weight:650;margin:16px 0 6px}.content p{margin:8px 0 15px}
+.page-heading,.dashboard-intro{margin-bottom:24px}.page-heading p,.dashboard-intro p{margin-bottom:0}.dashboard-intro{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px!important}
+.stat-icon{width:38px;height:38px;display:grid;place-items:center;background:#e3f3e9;color:#176a59;border-radius:11px;margin-bottom:8px}
+.stat-card small{font-size:13px;color:#49625e;font-weight:600}.stat-card strong{font-size:clamp(22px,2.2vw,32px);letter-spacing:-.04em;line-height:1.15}.stat-card span{font-size:12px;color:#637b75}
+.dashboard-charts,.home-cards,.method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.dashboard-charts>section,.home-cards>section,.method-grid>section{min-width:0}
+.section-heading{display:flex;align-items:flex-start;justify-content:space-between;color:#287563}.section-heading h2{color:#183234;margin:0}.section-heading p{font-size:13px;margin:3px 0 8px}.rechart{width:100%;min-width:0;margin:8px 0}
+.quick-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.home-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.home-cards h2,.method-grid h2{margin:6px 0 10px}
+.welcome-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(24px,4vw,48px);border:1px solid #cae3d5;border-radius:22px;background:linear-gradient(125deg,#def1e4,#f8fcf8)}
+.welcome-copy{max-width:590px}.welcome-copy h1{font-size:clamp(34px,4vw,56px);letter-spacing:-.05em}.welcome-copy p{font-size:16px;max-width:570px}.welcome-art{width:min(32%,250px);flex-shrink:0}
+.research-note{display:flex;align-items:center;gap:10px;margin-top:18px;padding:15px 18px;border:1px solid #d4e3dc;border-radius:12px;color:#49625e;background:#f8fbf8;font-size:14px}
+.method-grid a,td a{color:#176a59;text-decoration:underline}.result-panel{margin-top:0}.content>footer{border-top:1px solid #d8e5df;padding-top:18px}
+@media(max-width:1100px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-charts{grid-template-columns:1fr}}
+@media(max-width:760px){.workspace-sidebar{width:auto;min-height:0;padding:15px}.workspace-sidebar .brand{margin:0 0 12px}.workspace-sidebar nav{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}.nav-group{display:flex;gap:4px;align-items:center}.workspace-sidebar .nav-label,.workspace-sidebar .aside-note{display:none}.nav-group a{white-space:nowrap;padding:8px 10px;font-size:13px}.nav-group a.active{box-shadow:none}.content{padding:24px 16px}.dashboard-intro{align-items:flex-start;flex-direction:column}.home-cards,.method-grid{grid-template-columns:1fr}.welcome-art{display:none}header .breadcrumb span,header .breadcrumb b{display:none}.stat-card{padding:14px!important}}
+@media(max-width:400px){.stat-grid{grid-template-columns:1fr 1fr}.stat-card strong{font-size:20px}.stat-card small{font-size:12px}}

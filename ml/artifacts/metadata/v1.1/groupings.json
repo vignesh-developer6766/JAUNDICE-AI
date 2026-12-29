@@ -1,0 +1,11 @@
+{
+  "model_version": "v1.1",
+  "method": "quintile-free training OOF probability tertiles",
+  "folds": 5,
+  "seed": 42,
+  "rows": 456,
+  "lower": 0.46537582692884877,
+  "upper": 0.7217933361838856,
+  "interpretation": "Experimental model grouping only",
+  "dataset_sha256": "84feac16488de5cf89bd22bd802c77f25841fe93e9ddd32355683e94d46c3425"
+}

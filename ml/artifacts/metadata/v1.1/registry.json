@@ -1,0 +1,22 @@
+{
+  "feature_order": [
+    "age",
+    "total_bilirubin",
+    "direct_bilirubin",
+    "alkaline_phosphatase",
+    "alt",
+    "ast",
+    "total_proteins",
+    "albumin",
+    "albumin_globulin_ratio",
+    "gender"
+  ],
+  "artifact_sha256": {
+    "logistic": "5d87ecd20836c682957314318fd6081a61a6efe79cbaad8ac1cfe474c612fdbd",
+    "forest": "ee12a9f09c868983a9d191e1e2c48ab905790fb91748041db5ecc325c89850a5",
+    "xgboost": "1ba484649bea072c872e8cf045556af43f33758f2b23690d7c0671d60c8e4d97",
+    "ensemble": "0d0bcb26de1cd1ccc3c8d9c4d50daa201dc3a1ef93d6a031680939413b0dc92d"
+  },
+  "background_sha256": "66a6775a10808a36bebed14b0d20174b1659543b0726566a934fbbbdd2740324",
+  "version": "v1.1"
+}

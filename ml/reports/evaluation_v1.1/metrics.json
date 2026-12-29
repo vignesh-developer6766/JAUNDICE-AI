@@ -1,0 +1,194 @@
+{
+  "model_version": "v1.1",
+  "dataset_sha256": "84feac16488de5cf89bd22bd802c77f25841fe93e9ddd32355683e94d46c3425",
+  "test_rows": 114,
+  "threshold": 0.5,
+  "positive_class": "liver patient",
+  "confusion_matrix_order": [
+    "non-patient",
+    "liver patient"
+  ],
+  "paper_reference_status": "Supplied brief only; paper and evaluation protocol unverified",
+  "models": {
+    "logistic": {
+      "accuracy": 0.7543859649122807,
+      "precision": 0.9206349206349206,
+      "recall": 0.7160493827160493,
+      "f1": 0.8055555555555556,
+      "roc_auc": 0.8185559296670408,
+      "average_precision": 0.9311933398347796,
+      "confusion_matrix": [
+        [
+          28,
+          5
+        ],
+        [
+          23,
+          58
+        ]
+      ],
+      "classification_report": {
+        "non-patient": {
+          "precision": 0.5490196078431373,
+          "recall": 0.8484848484848485,
+          "f1-score": 0.6666666666666666,
+          "support": 33.0
+        },
+        "liver patient": {
+          "precision": 0.9206349206349206,
+          "recall": 0.7160493827160493,
+          "f1-score": 0.8055555555555556,
+          "support": 81.0
+        },
+        "accuracy": 0.7543859649122807,
+        "macro avg": {
+          "precision": 0.734827264239029,
+          "recall": 0.7822671156004489,
+          "f1-score": 0.7361111111111112,
+          "support": 114.0
+        },
+        "weighted avg": {
+          "precision": 0.813062066932036,
+          "recall": 0.7543859649122807,
+          "f1-score": 0.7653508771929824,
+          "support": 114.0
+        }
+      }
+    },
+    "forest": {
+      "accuracy": 0.7368421052631579,
+      "precision": 0.8923076923076924,
+      "recall": 0.7160493827160493,
+      "f1": 0.7945205479452054,
+      "roc_auc": 0.8166853722409277,
+      "average_precision": 0.926091700089372,
+      "confusion_matrix": [
+        [
+          26,
+          7
+        ],
+        [
+          23,
+          58
+        ]
+      ],
+      "classification_report": {
+        "non-patient": {
+          "precision": 0.5306122448979592,
+          "recall": 0.7878787878787878,
+          "f1-score": 0.6341463414634146,
+          "support": 33.0
+        },
+        "liver patient": {
+          "precision": 0.8923076923076924,
+          "recall": 0.7160493827160493,
+          "f1-score": 0.7945205479452054,
+          "support": 81.0
+        },
+        "accuracy": 0.7368421052631579,
+        "macro avg": {
+          "precision": 0.7114599686028258,
+          "recall": 0.7519640852974185,
+          "f1-score": 0.71433344470431,
+          "support": 114.0
+        },
+        "weighted avg": {
+          "precision": 0.7876063785838222,
+          "recall": 0.7368421052631579,
+          "f1-score": 0.7480964355425817,
+          "support": 114.0
+        }
+      }
+    },
+    "xgboost": {
+      "accuracy": 0.7192982456140351,
+      "precision": 0.7634408602150538,
+      "recall": 0.8765432098765432,
+      "f1": 0.8160919540229885,
+      "roc_auc": 0.7609427609427609,
+      "average_precision": 0.8929305150896234,
+      "confusion_matrix": [
+        [
+          11,
+          22
+        ],
+        [
+          10,
+          71
+        ]
+      ],
+      "classification_report": {
+        "non-patient": {
+          "precision": 0.5238095238095238,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.4074074074074074,
+          "support": 33.0
+        },
+        "liver patient": {
+          "precision": 0.7634408602150538,
+          "recall": 0.8765432098765432,
+          "f1-score": 0.8160919540229885,
+          "support": 81.0
+        },
+        "accuracy": 0.7192982456140351,
+        "macro avg": {
+          "precision": 0.6436251920122888,
+          "recall": 0.6049382716049383,
+          "f1-score": 0.611749680715198,
+          "support": 114.0
+        },
+        "weighted avg": {
+          "precision": 0.6940738944134529,
+          "recall": 0.7192982456140351,
+          "f1-score": 0.6977885326342677,
+          "support": 114.0
+        }
+      }
+    },
+    "ensemble": {
+      "accuracy": 0.7368421052631579,
+      "precision": 0.8311688311688312,
+      "recall": 0.7901234567901234,
+      "f1": 0.810126582278481,
+      "roc_auc": 0.81556303778526,
+      "average_precision": 0.928201942537014,
+      "confusion_matrix": [
+        [
+          20,
+          13
+        ],
+        [
+          17,
+          64
+        ]
+      ],
+      "classification_report": {
+        "non-patient": {
+          "precision": 0.5405405405405406,
+          "recall": 0.6060606060606061,
+          "f1-score": 0.5714285714285714,
+          "support": 33.0
+        },
+        "liver patient": {
+          "precision": 0.8311688311688312,
+          "recall": 0.7901234567901234,
+          "f1-score": 0.810126582278481,
+          "support": 81.0
+        },
+        "accuracy": 0.7368421052631579,
+        "macro avg": {
+          "precision": 0.6858546858546859,
+          "recall": 0.6980920314253647,
+          "f1-score": 0.6907775768535263,
+          "support": 114.0
+        },
+        "weighted avg": {
+          "precision": 0.7470395891448524,
+          "recall": 0.7368421052631579,
+          "f1-score": 0.7410297896640334,
+          "support": 114.0
+        }
+      }
+    }
+  }
+}

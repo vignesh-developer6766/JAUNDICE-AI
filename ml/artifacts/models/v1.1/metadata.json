@@ -1,0 +1,108 @@
+{
+  "version": "v1.1",
+  "created_utc": "2026-12-28T15:03:19.209131+00:00",
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.2.3",
+    "scipy": "1.14.1",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "imbalanced-learn": "0.13.0",
+    "xgboost": "2.1.4",
+    "joblib": "1.4.2"
+  },
+  "dataset_sha256": "84feac16488de5cf89bd22bd802c77f25841fe93e9ddd32355683e94d46c3425",
+  "seed": 42,
+  "training_rows": 456,
+  "test_fraction": 0.2,
+  "positive_class": "liver patient",
+  "source_target_mapping": {
+    "1": 1,
+    "2": 0
+  },
+  "feature_order": [
+    "age",
+    "total_bilirubin",
+    "direct_bilirubin",
+    "alkaline_phosphatase",
+    "alt",
+    "ast",
+    "total_proteins",
+    "albumin",
+    "albumin_globulin_ratio",
+    "gender"
+  ],
+  "threshold": 0.5,
+  "ensemble_weights": {
+    "logistic": 0.34,
+    "forest": 0.33,
+    "xgboost": 0.33
+  },
+  "configuration": {
+    "logistic": {
+      "C": 10,
+      "max_iter": 2000
+    },
+    "forest": {
+      "n_estimators": 200,
+      "max_depth": 4
+    },
+    "xgboost": {
+      "n_estimators": 300,
+      "max_depth": 5,
+      "learning_rate": 0.05
+    }
+  },
+  "validation": "5-fold stratified training-only ROC-AUC",
+  "results": {
+    "logistic": {
+      "fold_roc_auc": [
+        0.7048433048433049,
+        0.7147928994082839,
+        0.7325443786982249,
+        0.6852071005917161,
+        0.6745562130177515
+      ],
+      "mean_roc_auc": 0.7023887793118562,
+      "std_roc_auc": 0.020683853100716725,
+      "artifact": "logistic.joblib"
+    },
+    "forest": {
+      "fold_roc_auc": [
+        0.6974358974358974,
+        0.7384615384615385,
+        0.7656804733727811,
+        0.6224852071005915,
+        0.6798816568047338
+      ],
+      "mean_roc_auc": 0.7007889546351084,
+      "std_roc_auc": 0.049416531139568384,
+      "artifact": "forest.joblib"
+    },
+    "xgboost": {
+      "fold_roc_auc": [
+        0.715099715099715,
+        0.7000000000000001,
+        0.6958579881656805,
+        0.5680473372781065,
+        0.6650887573964497
+      ],
+      "mean_roc_auc": 0.6688187595879903,
+      "std_roc_auc": 0.05294168291524592,
+      "artifact": "xgboost.joblib"
+    },
+    "ensemble": {
+      "fold_roc_auc": [
+        0.7105413105413106,
+        0.7248520710059172,
+        0.7183431952662722,
+        0.6094674556213018,
+        0.6840236686390533
+      ],
+      "mean_roc_auc": 0.6894455402147711,
+      "std_roc_auc": 0.042331121228792755,
+      "artifact": "ensemble.joblib"
+    }
+  },
+  "held_out_test_evaluated": false
+}

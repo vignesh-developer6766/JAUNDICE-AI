@@ -1,0 +1,54 @@
+name: Functional tests
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Python dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m pip check
+      - name: Python tests
+        run: .venv/bin/python -m pytest backend/tests ml/tests -q --junitxml=reports/backend.xml
+      - name: PostgreSQL integration
+        env:
+          PYTEST_ADDOPTS: --junitxml=reports/postgresql.xml
+        run: |
+          npm ci --prefix tools/postgres
+          npm ls --depth=0 --prefix tools/postgres
+          node tools/postgres/run-integration.mjs
+      - name: Install frontend dependencies
+        run: |
+          npm ci --prefix frontend
+          npm ls --depth=0 --prefix frontend
+      - name: Dataset and frontend tests
+        run: |
+          node --test ml/tests/validate.test.mjs
+          npm test --prefix frontend -- --reporter=default --reporter=junit --outputFile=../reports/frontend.xml
+      - name: TypeScript and production build
+        run: npm run build --prefix frontend
+      - name: Browser tests
+        working-directory: frontend
+        env:
+          PLAYWRIGHT_BROWSER_CHANNEL: chromium
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: ../reports/playwright.xml
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+          npm run test:production -- --reporter=list,junit
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: functional-test-reports
+          path: reports/
+          if-no-files-found: warn

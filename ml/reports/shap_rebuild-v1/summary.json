@@ -1,0 +1,21 @@
+{
+  "model_version": "rebuild-v1",
+  "method": "Permutation SHAP",
+  "output_space": "positive-class probability",
+  "background_rows": 24,
+  "summary_rows": 32,
+  "max_evals": 63,
+  "scope": "training partition only",
+  "mean_absolute_shap": {
+    "age": 0.06577159061220536,
+    "total_bilirubin": 0.02521183083123855,
+    "direct_bilirubin": 0.05463251577923917,
+    "alkaline_phosphatase": 0.05221644840997166,
+    "alt": 0.06628232699040074,
+    "ast": 0.0341136732858357,
+    "total_proteins": 0.07211811896615113,
+    "albumin": 0.0730040554550939,
+    "albumin_globulin_ratio": 0.01987132898181637,
+    "gender": 0.016357470866243548
+  }
+}
