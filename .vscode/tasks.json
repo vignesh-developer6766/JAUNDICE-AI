@@ -5,22 +5,41 @@
       "label": "JAUNDICE backend",
       "type": "process",
       "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "uvicorn", "backend.app.main:app", "--reload"],
-      "options": {"cwd": "${workspaceFolder}"},
+      "args": [
+        "-m",
+        "uvicorn",
+        "backend.app.main:app",
+        "--reload",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8766"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "isBackground": true,
       "problemMatcher": []
     },
     {
       "label": "JAUNDICE frontend",
       "type": "shell",
-      "command": "npm run dev",
-      "options": {"cwd": "${workspaceFolder}/frontend"},
+      "command": "npm run dev -- --host 127.0.0.1 --port 5174 --strictPort",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend",
+        "env": {
+          "VITE_API_PROXY_TARGET": "http://127.0.0.1:8766"
+        }
+      },
       "isBackground": true,
       "problemMatcher": []
     },
     {
       "label": "Run JAUNDICE AI",
-      "dependsOn": ["JAUNDICE backend", "JAUNDICE frontend"],
+      "dependsOn": [
+        "JAUNDICE backend",
+        "JAUNDICE frontend"
+      ],
       "dependsOrder": "parallel",
       "problemMatcher": []
     }
