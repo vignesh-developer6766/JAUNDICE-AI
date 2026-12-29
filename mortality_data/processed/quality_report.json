@@ -1,0 +1,21 @@
+{
+  "rows": 35520,
+  "countries_or_areas": 185,
+  "rows_by_year": {
+    "2000": 4440,
+    "2010": 4440,
+    "2015": 4440,
+    "2019": 4440,
+    "2020": 4440,
+    "2021": 4440,
+    "2022": 4440,
+    "2023": 4440
+  },
+  "checks": [
+    "unique dimensions",
+    "valid dimensions",
+    "finite nonnegative values",
+    "crude rate consistency",
+    "standardized rate placement"
+  ]
+}

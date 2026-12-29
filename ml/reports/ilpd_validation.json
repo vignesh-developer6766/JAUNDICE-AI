@@ -1,0 +1,42 @@
+{
+  "source": "UCI ILPD 225",
+  "sha256": "84feac16488de5cf89bd22bd802c77f25841fe93e9ddd32355683e94d46c3425",
+  "rows": 583,
+  "validRows": 583,
+  "classes": {
+    "1": 416,
+    "2": 167
+  },
+  "missing": {
+    "age": 0,
+    "gender": 0,
+    "total_bilirubin": 0,
+    "direct_bilirubin": 0,
+    "alkaline_phosphatase": 0,
+    "alt": 0,
+    "ast": 0,
+    "total_proteins": 0,
+    "albumin": 0,
+    "albumin_globulin_ratio": 4,
+    "target": 0
+  },
+  "uniqueValidRows": 570,
+  "duplicateValidRows": 13,
+  "uniqueClasses": {
+    "1": 406,
+    "2": 164
+  },
+  "errors": [],
+  "paperBriefExpected": {
+    "rows": 583,
+    "classes": {
+      "1": 416,
+      "2": 167
+    },
+    "uniqueRows": 570,
+    "uniqueClasses": {
+      "1": 406,
+      "2": 164
+    }
+  }
+}

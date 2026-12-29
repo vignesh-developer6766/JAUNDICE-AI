@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "unique_rows": 570,
+  "training_rows": 456,
+  "test_rows": 114,
+  "training_classes": {
+    "0": 131,
+    "1": 325
+  },
+  "test_classes": {
+    "0": 33,
+    "1": 81
+  },
+  "training_missing": {
+    "age": 0,
+    "total_bilirubin": 0,
+    "direct_bilirubin": 0,
+    "alkaline_phosphatase": 0,
+    "alt": 0,
+    "ast": 0,
+    "total_proteins": 0,
+    "albumin": 0,
+    "albumin_globulin_ratio": 4
+  },
+  "positive_class": "liver patient",
+  "eda_scope": "training partition only",
+  "sampler": "SMOTENC, training folds only"
+}
