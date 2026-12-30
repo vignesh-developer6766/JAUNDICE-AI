@@ -51,3 +51,36 @@ FastAPI Backend (backend/app/)
 - **Individual classification ≠ Population mortality:** Adult ILPD outputs are never combined with WHO cirrhosis mortality aggregates.
 - **Adult ML ≠ Neonatal care:** Adult ILPD models are strictly forbidden in newborn workflows.
 - **Experimental screening ≠ Diagnosis:** Camera screening produces visual observations and quality scores only — never serum bilirubin estimates.
+
+## Data-Flow & Sequence Overview (v2)
+
+```mermaid
+flowchart LR
+    U[User / Patient / Caregiver / Clinician] --> FE[React + TS + Vite UI]
+    FE --> |"/api/v1/*"| API[FastAPI Backend]
+    API --> AUTH[Auth & 7-Role RBAC]
+    API --> ML["Adult ILPD + SHAP (rebuild-v1)"]
+    API --> WHO[WHO Cirrhosis Aggregates]
+    API --> DB[(PostgreSQL / SQLite)]
+    FE --> CAM["Local Camera Canvas (ephemeral)"]
+    FE --> RS[JAUVI Reliability Scorecard]
+```
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant UI as Frontend (JAUVI HEALTH)
+    participant API as FastAPI Backend
+    participant ML as ILPD + SHAP
+    User->>UI: Select Adult or Newborn workflow
+    alt Newborn
+        UI->>User: Separate AAP 2022 checklist (never adult ILPD)
+    else Adult
+        User->>UI: Submit 10 verified ILPD features
+        UI->>API: POST /api/v1/predictions
+        API->>ML: Predict + SHAP permutation contributions
+        ML-->>API: Probability, experimental group, 10 SHAP values
+        API-->>UI: JSON response (no auto-history unless enabled)
+        UI-->>User: Result + Reliability Scorecard + Disclaimer
+    end
+```

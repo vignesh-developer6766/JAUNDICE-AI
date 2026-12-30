@@ -33,6 +33,7 @@ import ReportScanner from './pages/ReportScanner'
 import Monitoring from './pages/Monitoring'
 import Assistant from './pages/Assistant'
 import Portal from './pages/Portal'
+import ResearchFairness from './pages/ResearchFairness'
 import Admin from './pages/Admin'
 import Population from './Population'
 import './tailwind.css'
@@ -48,7 +49,7 @@ const modules = [
   { path: '/assessment', name: 'AI Assessment', icon: Stethoscope, status: 'live' },
   { path: '/monitoring', name: 'Monitoring', icon: HeartPulse, status: 'live' },
   { path: '/assistant', name: 'AI Assistant', icon: Bot, status: 'live' },
-  { path: '/portal', name: 'Healthcare Portal', icon: Hospital, status: 'live' },
+  { path: '/research', name: 'Research & Fairness', icon: Hospital, status: 'live' },
   { path: '/admin', name: 'Administration', icon: ShieldCheck, status: 'live' },
 ] as const
 
@@ -58,6 +59,7 @@ const routeNames: Record<string, string> = {
   '/explainability': 'Explainability',
   '/history': 'Prediction History',
   '/methodology': 'Methodology',
+  '/portal': 'Healthcare Portal',
 }
 
 function Heading({ title, eyebrow, description, children }: { title: string; eyebrow: string; description: string; children: ReactNode }) {
@@ -234,6 +236,18 @@ function Workspace() {
               }
             />
             <Route
+              path="/research"
+              element={
+                <Heading
+                  title="Research, Fairness & Explainable AI"
+                  eyebrow="MODULE 9 · RELIABILITY & FAIRNESS"
+                  description="Multimodal research dimensions, JAUVI Reliability Scorecard, and SHAP explainability links."
+                >
+                  <ResearchFairness />
+                </Heading>
+              }
+            />
+            <Route
               path="/portal"
               element={
                 <Heading
@@ -264,7 +278,7 @@ function Workspace() {
             <Route path="/methodology" element={<Methodology />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-          <footer>JAUVI HEALTH — A Clearer Path to Better Liver Health. · Research prototype, not for clinical diagnosis.</footer>
+          <footer>JAUVI HEALTH — See the Signs. Understand the Risk. Take Action. · Research prototype, not for clinical diagnosis.</footer>
         </div>
       </main>
     </div>

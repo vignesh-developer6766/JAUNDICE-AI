@@ -6,6 +6,7 @@ import { Button, Card } from '../components/ui'
 const ROLE_SUMMARY = [
   { role: 'general_public', scope: 'Education, awareness, public WHO aggregates' },
   { role: 'patient', scope: 'Own profiles, camera/report tools, own assessments' },
+  { role: 'parent_caregiver', scope: 'Child & newborn profiles with guardian consent' },
   { role: 'doctor', scope: 'Authorized patient reviews, observations, follow-ups' },
   { role: 'nurse', scope: 'Monitoring entries and follow-up tracking' },
   { role: 'researcher', scope: 'De-identified aggregates only (HTTP 403 on PII)' },

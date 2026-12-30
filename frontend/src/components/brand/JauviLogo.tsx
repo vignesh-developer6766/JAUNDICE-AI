@@ -54,7 +54,7 @@ export function JauviLogo({ variant = 'icon', theme = 'light', size = 34 }: Jauv
       {icon}
       <span className="jauvi-brand-text">
         <strong>JAUVI HEALTH</strong>
-        <small>A Clearer Path to Better Liver Health.</small>
+        <small>See the Signs. Understand the Risk. Take Action.</small>
       </span>
     </span>
   )

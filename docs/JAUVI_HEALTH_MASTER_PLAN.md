@@ -1,6 +1,6 @@
 # JAUVI HEALTH — Master Plan
 
-**Tagline:** *A Clearer Path to Better Liver Health.*
+**Tagline:** *See the Signs. Understand the Risk. Take Action.* *(updated v2 tagline; previous: "A Clearer Path to Better Liver Health.")*
 **Workspace:** `D:\JAUNDICE-AI-REBUILD` (branch `rebuild-deployment`)
 **Original Preserved Project:** `D:\JAUNDICE-AI` (untouched)
 **Status:** Phase 1 complete — Architecture & documentation baseline. Awaiting approval for Phase 2.

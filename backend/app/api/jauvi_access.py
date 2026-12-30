@@ -11,7 +11,7 @@ from ..database.jauvi_models import AuditLog, NewbornProfile, PatientProfile, RO
 
 router = APIRouter(prefix='/api/v1', tags=['jauvi-access-and-profiles'])
 
-SelfAssignableRole = Literal['general_public', 'patient']
+SelfAssignableRole = Literal['general_public', 'patient', 'parent_caregiver']
 CLINICAL_VIEW_ROLES = ('doctor', 'nurse', 'administrator')
 
 

@@ -16,7 +16,7 @@ describe('Administration & Research Intelligence (Module 10)', () => {
     render(<Admin />)
     expect(await screen.findByText(/API status:/i)).toBeInTheDocument()
     expect(await screen.findByText(/Unavailable \(API offline\)/i)).toBeInTheDocument()
-    expect(screen.getByText(/Configured RBAC roles \(6\)/i)).toBeInTheDocument()
+    expect(screen.getByText(/Configured RBAC roles \(7\)/i)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Export metrics CSV/i })).toBeDisabled()
     expect(screen.getByRole('button', { name: /Print \/ Save PDF/i })).toBeEnabled()
   })

@@ -34,11 +34,11 @@ export default function Patients() {
   })
   const [user, setUser] = useState<AuthUser | null>(null)
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login')
-  const [tab, setTab] = useState<'adult' | 'newborn'>('adult')
+  const [tab, setTab] = useState<'adult' | 'child' | 'newborn'>('adult')
   const [email, setEmail] = useState('')
   const [fullName, setFullName] = useState('')
   const [password, setPassword] = useState('')
-  const [role, setRole] = useState<'patient' | 'general_public'>('patient')
+  const [role, setRole] = useState<'patient' | 'parent_caregiver' | 'general_public'>('patient')
   const [patients, setPatients] = useState<PatientSummary[]>([])
   const [newborns, setNewborns] = useState<NewbornSummary[]>([])
   const [message, setMessage] = useState<string | null>(null)
@@ -49,6 +49,7 @@ export default function Patients() {
   const [pGender, setPGender] = useState<'Female' | 'Male' | 'Other' | 'Prefer not to say'>('Female')
   const [pCountry, setPCountry] = useState('')
   const [pSymptoms, setPSymptoms] = useState('')
+  const [pCaregiver, setPCaregiver] = useState('')
   const [pConsent, setPConsent] = useState(false)
 
   const [bId, setBId] = useState('')
@@ -124,10 +125,11 @@ export default function Patients() {
         gender: pGender,
         country: pCountry,
         symptoms: pSymptoms,
+        family_history: tab === 'child' && pCaregiver ? `Caregiver: ${pCaregiver}` : '',
         consent_given: pConsent,
       }, { headers: authHeaders })
-      setPName(''); setPAge(''); setPCountry(''); setPSymptoms(''); setPConsent(false)
-      setMessage('Adult/child profile saved securely.')
+      setPName(''); setPAge(''); setPCountry(''); setPSymptoms(''); setPCaregiver(''); setPConsent(false)
+      setMessage(tab === 'child' ? 'Child profile saved securely.' : 'Adult profile saved securely.')
       if (token) await refreshRecords(token)
     } catch {
       setError('Could not save patient profile. Confirm explicit consent is checked and fields are valid.')
@@ -178,9 +180,10 @@ export default function Patients() {
             <>
               <label>Full name<input required value={fullName} onChange={e => setFullName(e.target.value)} /></label>
               <label>Account type
-                <select value={role} onChange={e => setRole(e.target.value as 'patient' | 'general_public')}>
-                  <option value="patient">Patient / Parent / Guardian</option>
-                  <option value="general_public">General Public</option>
+                <select value={role} onChange={e => setRole(e.target.value as 'patient' | 'parent_caregiver' | 'general_public')}>
+                  <option value="patient">Patient</option>
+                  <option value="parent_caregiver">Parent / Caregiver</option>
+                  <option value="general_public">General User</option>
                 </select>
               </label>
             </>
@@ -206,14 +209,15 @@ export default function Patients() {
           <Button type="button" variant="secondary" onClick={signOut}><LogOut size={15} /> Sign out</Button>
         </div>
         <div className="quick-links" style={{ marginBottom: 16 }}>
-          <Button type="button" variant={tab === 'adult' ? 'default' : 'secondary'} onClick={() => setTab('adult')}><UserPlus size={15} /> Adult & Child Profile</Button>
+          <Button type="button" variant={tab === 'adult' ? 'default' : 'secondary'} onClick={() => setTab('adult')}><UserPlus size={15} /> Adult Profile</Button>
+          <Button type="button" variant={tab === 'child' ? 'default' : 'secondary'} onClick={() => setTab('child')}><UserPlus size={15} /> Child Profile</Button>
           <Button type="button" variant={tab === 'newborn' ? 'default' : 'secondary'} onClick={() => setTab('newborn')}><Baby size={15} /> Newborn Profile</Button>
         </div>
 
-        {tab === 'adult' ? (
+        {tab === 'adult' || tab === 'child' ? (
           <form onSubmit={submitPatient} className="assessment-form">
             <label>Full name<input required value={pName} onChange={e => setPName(e.target.value)} /></label>
-            <label>Age (years)<input type="number" min={0} max={130} required value={pAge} onChange={e => setPAge(e.target.value)} /></label>
+            <label>Age (years)<input type="number" min={0} max={tab === 'child' ? 17 : 130} required value={pAge} onChange={e => setPAge(e.target.value)} /></label>
             <label>Gender
               <select value={pGender} onChange={e => setPGender(e.target.value as typeof pGender)}>
                 <option value="Female">Female</option>
@@ -222,13 +226,16 @@ export default function Patients() {
                 <option value="Prefer not to say">Prefer not to say</option>
               </select>
             </label>
+            {tab === 'child' && (
+              <label>Parent / caregiver name<input required value={pCaregiver} onChange={e => setPCaregiver(e.target.value)} /></label>
+            )}
             <label>Country<input value={pCountry} onChange={e => setPCountry(e.target.value)} /></label>
             <label>Symptoms (optional)<input value={pSymptoms} onChange={e => setPSymptoms(e.target.value)} /></label>
             <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <input type="checkbox" checked={pConsent} onChange={e => setPConsent(e.target.checked)} />
-              I give explicit consent to store this research profile.
+              I give explicit consent to store this {tab === 'child' ? 'child' : 'adult'} research profile.
             </label>
-            <Button type="submit">Save adult/child profile</Button>
+            <Button type="submit">{tab === 'child' ? 'Save child profile' : 'Save adult profile'}</Button>
           </form>
         ) : (
           <form onSubmit={submitNewborn} className="assessment-form">

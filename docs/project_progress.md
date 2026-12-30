@@ -22,7 +22,12 @@
 | 13 | Security & privacy testing | **In Progress** | Running `test_jauvi_auth_profiles.py` (RBAC, 403 PII block, redaction) in CI |
 | 14 | Free deployment & public verification | **In Progress** | Netlify auto-deploying full 10-module UI; HF Spaces + Neon ready |
 
-## Recent Milestones
+## v2 Specification Upgrade (Tagline, 7 Roles, Research & Fairness, Reliability Scorecard)
+- **v2 Phase 0:** Delta audit completed against `61fb1c1` (`Docker verification 52794253146` passed).
+- **v2 Phase 1:** Created `docs/research_and_fairness.md`, updated tagline in master plan, added Mermaid data-flow & sequence diagrams to `docs/architecture.md`.
+- **v2 Phase 2:** Updated tagline to *See the Signs. Understand the Risk. Take Action.* across HTML, logos, footer, tests; added `--jauvi-light: #F5F8FA` surface token.
+- **v2 Phase 3:** Added 7th role (`parent_caregiver`) and separate **Adult / Child / Newborn** profile tabs in `Patients.tsx`.
+- **v2 Phase 4:** Added `ReliabilityScorecard.tsx` and Module 9 `ResearchFairness.tsx` (preserving `Portal.tsx` at `/portal`).
 - `c6ff598` — Fixed Netlify blank white screen (`rejectHtmlFallback` interceptor, `Dashboard.tsx` guards, `AppErrorBoundary`) and verified live at `https://jaundice-ai.netlify.app`.
 - `6db75b2` — Added `netlify.toml`, `docker/hf.Dockerfile`, and `docs/free_hosting_guide.md`.
 - `bc721d2` — Added Docker Compose GitHub Actions verification; passed run `52776953882`.

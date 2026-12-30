@@ -10,6 +10,7 @@ from .models import Base, utc_now
 ROLES = (
     'general_public',
     'patient',
+    'parent_caregiver',
     'doctor',
     'nurse',
     'researcher',

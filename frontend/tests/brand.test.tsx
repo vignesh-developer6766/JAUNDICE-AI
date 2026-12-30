@@ -18,7 +18,7 @@ describe('JAUVI HEALTH brand foundation', () => {
   it('renders full logo with brand name and tagline', () => {
     render(<JauviLogo variant="full" theme="dark" />)
     expect(screen.getByText('JAUVI HEALTH')).toBeInTheDocument()
-    expect(screen.getByText('A Clearer Path to Better Liver Health.')).toBeInTheDocument()
+    expect(screen.getByText('See the Signs. Understand the Risk. Take Action.')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /JAUVI HEALTH/i })).toBeInTheDocument()
   })
 

@@ -24,7 +24,8 @@ header .breadcrumb{display:flex;align-items:center;gap:10px}header .breadcrumb b
 @media(max-width:400px){.stat-grid{grid-template-columns:1fr 1fr}.stat-card strong{font-size:20px}.stat-card small{font-size:12px}}
 
 /* JAUVI HEALTH brand foundation (Phase 2) */
-:root{--jauvi-teal:#087F8C;--jauvi-gold:#E9B949;--jauvi-navy:#142B45;--jauvi-white:#FFFFFF}
+:root{--jauvi-teal:#087F8C;--jauvi-gold:#E9B949;--jauvi-navy:#142B45;--jauvi-white:#FFFFFF;--jauvi-light:#F5F8FA}
+main{background:var(--jauvi-light)}
 .jauvi-sidebar{background:var(--jauvi-navy)}
 .jauvi-logo-icon{flex-shrink:0}
 .jauvi-brand-lockup{display:inline-flex;align-items:center;gap:12px}
