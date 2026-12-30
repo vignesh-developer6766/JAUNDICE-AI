@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="JAUVI HEALTH mobile app icon">
+  <title>JAUVI HEALTH Mobile Icon</title>
+  <rect width="180" height="180" rx="40" fill="#142B45"/>
+  <g transform="translate(26,26) scale(2)">
+    <path d="M6 31C13.5 17 22.8 12 32 12C41.2 12 50.5 17 58 31C50.5 42.5 41.2 47 32 47C22.8 47 13.5 42.5 6 31Z" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linejoin="round"/>
+    <circle cx="32" cy="29.5" r="9.5" fill="#E9B949"/>
+    <circle cx="32" cy="29.5" r="4.3" fill="#142B45"/>
+    <circle cx="35.3" cy="26.2" r="1.8" fill="#FFFFFF"/>
+    <path d="M10 42.5C17.5 52 25 55.5 32 55.5C39 55.5 46.5 52 54 42.5" fill="none" stroke="#087F8C" stroke-width="4.4" stroke-linecap="round"/>
+  </g>
+</svg>

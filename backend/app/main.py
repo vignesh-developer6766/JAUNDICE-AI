@@ -19,12 +19,14 @@ from .services.assessment import timestamp_result
 from .database import database_configured, history_enabled
 from sqlalchemy.exc import SQLAlchemyError
 from .api.analytics import router as analytics_router
+from .api.jauvi_access import router as jauvi_access_router
 from .schemas import AssessmentInput, ErrorResponse, HistoryItem, HistoryPage, PredictionResult
 
 app = FastAPI(title='Jaundice AI Research API', version='0.2.0',
               responses={422: {'model': ErrorResponse}, 500: {'model': ErrorResponse},
                          503: {'model': ErrorResponse}})
 app.include_router(analytics_router)
+app.include_router(jauvi_access_router)
 EVALUATION_REPORT = Path(__file__).resolve().parents[2] / 'ml/reports' / ('evaluation_' + selected_version()) / 'metrics.json'
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(name)s %(message)s')
 logger = logging.getLogger('jaundice.api')

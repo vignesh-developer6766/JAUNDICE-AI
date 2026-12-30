@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="12" fill="#176b5b"/>
-  <path d="M21 11h6v10h10v6H27v10h-6V27H11v-6h10z" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JAUVI HEALTH icon">
+  <title>JAUVI HEALTH — Vision of Care</title>
+  <rect width="64" height="64" rx="16" fill="#142B45"/>
+  <path d="M10 34C16.5 21.5 24.5 16.5 32 16.5C39.5 16.5 47.5 21.5 54 34C47.5 44 39.5 48.5 32 48.5C24.5 48.5 16.5 44 10 34Z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="32.5" r="9" fill="#E9B949"/>
+  <circle cx="32" cy="32.5" r="4" fill="#142B45"/>
+  <circle cx="35.2" cy="29.5" r="1.7" fill="#FFFFFF"/>
+  <path d="M12 43.5C19 52 25.5 54.5 32 54.5C38.5 54.5 45 52 52 43.5" fill="none" stroke="#087F8C" stroke-width="4" stroke-linecap="round"/>
 </svg>

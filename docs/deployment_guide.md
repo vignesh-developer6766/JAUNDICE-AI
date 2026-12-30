@@ -33,3 +33,11 @@ See the [readiness report](deployment_readiness_report.md) and [database operati
 ~~~powershell
 .\.venv\Scripts\python.exe -m scripts.run_readiness_browser --output-dir reports/local-preview --screenshots docs/deployment_screenshots
 ~~~
+
+## Free Public Hosting Stack (Current)
+- **Frontend (live):** Netlify Free at `https://jaundice-ai.netlify.app` via `netlify.toml` (auto-deploys from `rebuild-deployment`).
+- **Backend (ready to deploy):** Hugging Face Spaces Free Docker SDK (**2 vCPU / 16 GB RAM**, port `7860`) via `docker/hf.Dockerfile`.
+- **Database (ready to connect):** Neon Free PostgreSQL (permanent free tier, no credit card) or built-in SQLite when `PREDICTION_HISTORY_ENABLED=false`.
+- See [free_hosting_guide.md](free_hosting_guide.md) for step-by-step instructions.
+
+> Earlier Docker Compose verification note above is superseded by GitHub Actions [run 52776953882](https://github.com/vignesh-developer6766/JAUNDICE-AI/actions/runs/52776953882), which built and verified all three containers (`db`, `backend`, `frontend`) on `ubuntu-latest`.

@@ -22,3 +22,20 @@ header .breadcrumb{display:flex;align-items:center;gap:10px}header .breadcrumb b
 @media(max-width:1100px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-charts{grid-template-columns:1fr}}
 @media(max-width:760px){.workspace-sidebar{width:auto;min-height:0;padding:15px}.workspace-sidebar .brand{margin:0 0 12px}.workspace-sidebar nav{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}.nav-group{display:flex;gap:4px;align-items:center}.workspace-sidebar .nav-label,.workspace-sidebar .aside-note{display:none}.nav-group a{white-space:nowrap;padding:8px 10px;font-size:13px}.nav-group a.active{box-shadow:none}.content{padding:24px 16px}.dashboard-intro{align-items:flex-start;flex-direction:column}.home-cards,.method-grid{grid-template-columns:1fr}.welcome-art{display:none}header .breadcrumb span,header .breadcrumb b{display:none}.stat-card{padding:14px!important}}
 @media(max-width:400px){.stat-grid{grid-template-columns:1fr 1fr}.stat-card strong{font-size:20px}.stat-card small{font-size:12px}}
+
+/* JAUVI HEALTH brand foundation (Phase 2) */
+:root{--jauvi-teal:#087F8C;--jauvi-gold:#E9B949;--jauvi-navy:#142B45;--jauvi-white:#FFFFFF}
+.jauvi-sidebar{background:var(--jauvi-navy)}
+.jauvi-logo-icon{flex-shrink:0}
+.jauvi-brand-lockup{display:inline-flex;align-items:center;gap:12px}
+.jauvi-brand-text{display:flex;flex-direction:column;line-height:1.2}
+.jauvi-brand-text strong{letter-spacing:.06em;font-size:16px}
+.jauvi-brand-text small{font-size:11px;opacity:.82}
+.nav-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nav-tag{font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border-radius:999px;background:rgba(233,185,73,.18);color:var(--jauvi-gold);font-weight:700}
+.header-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mode-toggle{border:1px solid #bfd3d7;background:#fff;color:var(--jauvi-navy);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:650;cursor:pointer}
+.mode-toggle:hover{border-color:var(--jauvi-teal);color:var(--jauvi-teal)}
+.planned-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(233,185,73,.18);color:#7a5800;font-size:12px;font-weight:700;margin-bottom:12px}
+.planned-list{margin:10px 0 18px;padding-left:20px;display:grid;gap:6px;color:#334155}
+.safety-callout{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;background:#f8fafc;border-left:4px solid var(--jauvi-gold);color:#334155;font-size:13px;margin-bottom:16px}
