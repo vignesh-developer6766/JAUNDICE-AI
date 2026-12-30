@@ -2,10 +2,12 @@ databases:
   - name: jaundice-research-db
     databaseName: jaundice
     user: jaundice
+    plan: free
 services:
   - type: web
     name: jaundice-research-api
     runtime: docker
+    plan: free
     dockerfilePath: ./docker/backend.Dockerfile
     dockerContext: .
     healthCheckPath: /health
@@ -20,14 +22,10 @@ services:
         value: "false"
   - type: web
     name: jaundice-research-web
-    runtime: docker
-    dockerfilePath: ./docker/frontend.Dockerfile
-    dockerContext: .
-    healthCheckPath: /health
-    envVars:
-      - key: BACKEND_HOST
-        fromService:
-          type: web
-          name: jaundice-research-api
-          property: hostport
-
+    runtime: static
+    buildCommand: npm ci --prefix frontend && npm run build --prefix frontend
+    staticPublishPath: frontend/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
