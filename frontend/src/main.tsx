@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { Component, useEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { healthApi, type HealthResponse } from './api'
@@ -70,4 +70,18 @@ function Workspace() {
       </div></main></div>
 }
 
-createRoot(document.getElementById('root')!).render(<BrowserRouter><Workspace /></BrowserRouter>)
+class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false }
+  static getDerivedStateFromError() { return { hasError: true } }
+  render() {
+    if (this.state.hasError) {
+      return <main style={{ padding: '2rem', fontFamily: 'system-ui, sans-serif' }}>
+        <h1>Jaundice AI</h1>
+        <p>The workspace encountered an unexpected display error. Refresh the page or try again when the backend API is connected.</p>
+      </main>
+    }
+    return this.props.children
+  }
+}
+
+createRoot(document.getElementById('root')!).render(<AppErrorBoundary><BrowserRouter><Workspace /></BrowserRouter></AppErrorBoundary>)

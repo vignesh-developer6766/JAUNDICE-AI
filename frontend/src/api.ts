@@ -1,6 +1,15 @@
-import axios from 'axios'
+import axios, { type AxiosResponse } from 'axios'
+
+function rejectHtmlFallback(response: AxiosResponse) {
+  const contentType = String(response.headers?.['content-type'] ?? '').toLowerCase()
+  if (contentType.includes('text/html') || (typeof response.data === 'string' && response.data.trimStart().startsWith('<'))) {
+    return Promise.reject(new Error('API backend is unavailable (received HTML fallback response).'))
+  }
+  return response
+}
 
 export const api = axios.create({ baseURL: '/api/v1', timeout: 15000 })
+api.interceptors.response.use(rejectHtmlFallback)
 
 export interface Assessment {
   age: number
@@ -81,3 +90,4 @@ export interface PopulationOverview {
 export interface PopulationItems { items: PopulationRow[] }
 export interface HealthResponse { status: string; model_available: boolean }
 export const healthApi = axios.create({ baseURL: '/', timeout: 5000 })
+healthApi.interceptors.response.use(rejectHtmlFallback)

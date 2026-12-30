@@ -22,15 +22,15 @@ export default function Dashboard() {
       api.get<{ items: Trend[] }>('/analytics/trends'), api.get<{ total: number }>('/predictions', { params: { limit: 1 } }),
     ]).then(([m, o, t, h]) => {
       if (!active) return
-      if (m.status === 'fulfilled') setMetrics(m.value.data)
-      if (o.status === 'fulfilled') setOverview(o.value.data)
-      if (t.status === 'fulfilled') setTrends(t.value.data.items)
-      if (h.status === 'fulfilled') setTotal(h.value.data.total)
+      if (m.status === 'fulfilled' && m.value.data?.models) setMetrics(m.value.data)
+      if (o.status === 'fulfilled' && o.value.data && typeof o.value.data === 'object') setOverview(o.value.data)
+      if (t.status === 'fulfilled' && Array.isArray(t.value.data?.items)) setTrends(t.value.data.items)
+      if (h.status === 'fulfilled' && typeof h.value.data?.total === 'number') setTotal(h.value.data.total)
       setLoaded(true)
     })
     return () => { active = false }
   }, [])
-  const modelData = metrics ? Object.entries(metrics.models).map(([key, value]) => ({ name: names[key] ?? key, auc: Number(value.roc_auc.toFixed(3)) })) : []
+  const modelData = metrics?.models ? Object.entries(metrics.models).map(([key, value]) => ({ name: names[key] ?? key, auc: Number(value.roc_auc.toFixed(3)) })) : []
   const stats = [
     { label: 'Stored assessments', value: total === null ? '—' : total.toLocaleString(), detail: total === null ? 'History disabled or unavailable' : 'Prediction history', icon: ClipboardList },
     { label: 'Ensemble ROC-AUC', value: metrics?.models.ensemble?.roc_auc.toFixed(3) ?? '—', detail: 'Held-out evaluation', icon: Activity },
