@@ -17,7 +17,7 @@ Work is in D:/JAUNDICE-AI-REBUILD. The reference project at D:/JAUNDICE-AI was p
 | 10 · Frontend | Completed | Responsive React dashboard, assessment, results, model and population views |
 | 11 · Integration | Completed locally | Real API browser journeys against development and production builds |
 | 12 · Testing | Completed locally | Python, frontend, data, PostgreSQL and browser tests |
-| 13 · Deployment and docs | Prepared, hosting unverified | Dockerfiles, Compose, Render blueprint and guides; Docker and hosted deployment remain untested |
+| 13 · Deployment and docs | CI passed; Docker/hosting unverified | Dockerfiles, Compose, Render blueprint and guides; GitHub Actions passed (`rebuild-deployment`); Docker and hosted deployment remain untested |
 
 ## Main changes
 
@@ -37,7 +37,7 @@ See [test results](docs/test_results.md). The final reference inventory check fo
 
 ## Remaining limitations
 
-The original conference PDF was unavailable. Exact paper replication is unverified. The prototype has no clinical validation or external dataset validation. Docker images and the Render blueprint have not been deployed or tested on hosting. No GitHub push or public deployment was performed during this rebuild.
+The original conference PDF was unavailable. Exact paper replication is unverified. The prototype has no clinical validation or external dataset validation. Docker images and the Render blueprint have not been deployed or tested on hosting. The `rebuild-deployment` branch has been pushed to GitHub and hosted GitHub Actions passed (see [deployment readiness report](docs/deployment_readiness_report.md)).
 
 
 ## Test failures and fixes
@@ -46,4 +46,4 @@ Two earlier Python test failures were traced to the missing grouping module and 
 
 ## Deployment readiness follow-up
 
-See [deployment readiness report](docs/deployment_readiness_report.md) for Linux runtime, local browser, PostgreSQL and CI verification. Docker and hosted runs remain blocked or unrun.
+See [deployment readiness report](docs/deployment_readiness_report.md) for Linux runtime, local browser, PostgreSQL and hosted CI verification. Docker and hosted deployment remain blocked or unrun.

@@ -1,6 +1,6 @@
 # Conference paper analysis
 
-Status: blocked pending the original six-page PDF. No PDF was found in the reference project or its backups. The supplied text is a project brief. A title search did not establish an exact paper match. No unrelated paper was substituted.
+Status: blocked pending the original six-page PDF. No PDF was found in the reference project or its backups. The supplied text is a project brief. Title and keyword web searches (including `"ILPD" "0.34" "0.33" "75.44"` and `"jaundice" "Indian Liver Patient" "SHAP" "weighted soft voting" "570"`) did not establish a publicly indexed exact paper match. No unrelated paper was substituted.
 
 ## Brief-derived claims awaiting verification
 The brief describes binary ILPD liver-patient classification, LR/RF/XGBoost and weighted soft voting (0.34/0.33/0.33), SHAP and separate global mortality analysis. It reports 583 original records and 570 after duplicate removal, with 406 positive and 164 negative records. The reported metrics are reference values supplied by the user and have not been checked against the paper.

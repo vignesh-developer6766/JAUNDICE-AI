@@ -35,7 +35,7 @@ npm test
 
 From the frontend directory run `npm test`, `npm run build`, `npm run test:e2e` and `npm run test:production`.
 
-Docker and hosted deployment checks were not run. GitHub Actions configuration was prepared and has not been run on GitHub.
+Docker and hosted deployment checks were not run. Hosted GitHub Actions (`Functional tests`) passed on `rebuild-deployment` (run [52562367941](https://github.com/vignesh-developer6766/JAUNDICE-AI/actions/runs/52562367941), commit `a594812`).
 
 
 ## Resolved failures

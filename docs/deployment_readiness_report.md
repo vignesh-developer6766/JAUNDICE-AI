@@ -2,7 +2,7 @@
 
 ## Verdict
 
-**Local production-preview verification passed. Hosted deployment remains BLOCKED.** No public deployment URL exists from this work. Docker image builds and container execution were not possible because Docker and Podman were unavailable on Windows and in the available Ubuntu WSL distribution.
+**Local production-preview verification and hosted GitHub Actions CI passed. Hosted deployment remains BLOCKED.** No public deployment URL exists from this work. Docker image builds and container execution were not possible because Docker and Podman were unavailable on Windows and in the available Ubuntu WSL distribution.
 
 ## Architecture
 
@@ -20,7 +20,7 @@ Local browser verification used a Vite production preview and real FastAPI with 
 | Container startup, health, network and logs | NOT RUN | No container was started |
 | Workflow YAML syntax | PASSED | Parsed locally |
 | CI dependency checks and JUnit reporting | PASSED | pip check, npm ls, pytest, Vitest and Playwright report commands ran locally |
-| GitHub Actions run | NOT RUN | Rebuild is not a Git repository; no workflow was submitted or run on GitHub |
+| GitHub Actions run | PASSED | Run [52562367941](https://github.com/vignesh-developer6766/JAUNDICE-AI/actions/runs/52562367941) on `rebuild-deployment` (`a594812`) passed all steps on `ubuntu-latest` (2026-12-29) |
 | PostgreSQL migrations and connectivity | PASSED | Live PostgreSQL 17.12 integration test |
 | Repeat import and prediction persistence/retrieval | PASSED | Live integration test |
 | Indexes, rollback and connection release | PASSED | Assertions against live PostgreSQL |
@@ -64,10 +64,12 @@ The classification grouping is experimental and has no validated clinical meanin
 ## Remaining tasks
 
 - Run the Compose build and startup on a machine with Docker, then inspect service health and logs.
-- Put the rebuild in an authorized GitHub repository and run the workflow. A GitHub run result is still needed.
 - Deploy the blueprint through an authorized hosting account and verify the hosted PostgreSQL connection, public URLs and browser journey.
 - Execute and verify backup and restoration against a designated test database.
 - Complete any required independent security and clinical assessments before production use.
 
-No external account credentials were supplied, no repository was pushed and no hosted services were created. Exact public deployment URLs are unavailable.
+No external hosting credentials were supplied and no hosted services were created. Exact public deployment URLs are unavailable. Hosted GitHub Actions (`Functional tests`) passed on `rebuild-deployment`:
+
+- [Run 52562367941](https://github.com/vignesh-developer6766/JAUNDICE-AI/actions/runs/52562367941) (`a594812`, 2026-12-29T16:20:14Z to 16:23:27Z): Python dependencies, Python tests, PostgreSQL integration, frontend dependencies, dataset and frontend tests, TypeScript/production build, Playwright browser tests, and report upload all succeeded.
+- Earlier runs `52562212387` (`a8e613d`) and `52562158118` (`0adfe9b`) on `rebuild-deployment` also succeeded.
 
