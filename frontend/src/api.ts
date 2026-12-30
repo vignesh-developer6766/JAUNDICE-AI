@@ -8,7 +8,9 @@ function rejectHtmlFallback(response: AxiosResponse) {
   return response
 }
 
-export const api = axios.create({ baseURL: '/api/v1', timeout: 15000 })
+const RAW_BACKEND = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '')
+
+export const api = axios.create({ baseURL: RAW_BACKEND ? `${RAW_BACKEND}/api/v1` : '/api/v1', timeout: 30000 })
 api.interceptors.response.use(rejectHtmlFallback)
 
 export interface Assessment {
@@ -89,5 +91,5 @@ export interface PopulationOverview {
 }
 export interface PopulationItems { items: PopulationRow[] }
 export interface HealthResponse { status: string; model_available: boolean }
-export const healthApi = axios.create({ baseURL: '/', timeout: 5000 })
+export const healthApi = axios.create({ baseURL: RAW_BACKEND || '/', timeout: 15000 })
 healthApi.interceptors.response.use(rejectHtmlFallback)

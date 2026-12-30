@@ -1,6 +1,7 @@
 """FastAPI entry point for the Jaundice AI research application."""
 import json
 import logging
+import os
 import time
 from pathlib import Path
 from datetime import date, datetime, timezone
@@ -8,6 +9,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -25,6 +27,15 @@ from .schemas import AssessmentInput, ErrorResponse, HistoryItem, HistoryPage, P
 app = FastAPI(title='Jaundice AI Research API', version='0.2.0',
               responses={422: {'model': ErrorResponse}, 500: {'model': ErrorResponse},
                          503: {'model': ErrorResponse}})
+_DEFAULT_CORS = 'https://jaundice-ai.netlify.app,http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:5174'
+_ALLOWED_ORIGINS = [o.strip() for o in os.environ.get('CORS_ORIGINS', _DEFAULT_CORS).split(',') if o.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=['GET', 'POST', 'OPTIONS'],
+    allow_headers=['Authorization', 'Content-Type'],
+)
 app.include_router(analytics_router)
 app.include_router(jauvi_access_router)
 EVALUATION_REPORT = Path(__file__).resolve().parents[2] / 'ml/reports' / ('evaluation_' + selected_version()) / 'metrics.json'
