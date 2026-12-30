@@ -5,6 +5,7 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  VITE_API_BASE_URL = "https://jaundice-research-api.onrender.com"
 
 # Once your free FastAPI backend URL is live (e.g. Hugging Face Spaces or Render),
 # uncomment the two proxy rules below and replace <YOUR-BACKEND-HOST> with the real host.

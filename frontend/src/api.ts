@@ -10,7 +10,7 @@ function rejectHtmlFallback(response: AxiosResponse) {
 
 const RAW_BACKEND = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '')
 
-export const api = axios.create({ baseURL: RAW_BACKEND ? `${RAW_BACKEND}/api/v1` : '/api/v1', timeout: 30000 })
+export const api = axios.create({ baseURL: RAW_BACKEND ? `${RAW_BACKEND}/api/v1` : '/api/v1', timeout: 90000 })
 api.interceptors.response.use(rejectHtmlFallback)
 
 export interface Assessment {
